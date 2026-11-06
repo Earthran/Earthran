@@ -1,0 +1,37 @@
+# 依赖
+node_modules/
+
+# 运行时日志
+*.log
+npm-debug.log*
+
+# 环境变量 / 密钥
+.env
+.env.*
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 项目本地数据（含个人记忆与配置，不对外公开）
+.workbuddy/
+
+# 调试产物
+xray-test/
+sub_*.txt
+sub_*_link.txt
+
+# Earthran accounts
+data/
+!.env.example
+# Local archives, previews and session reports
+*.zip
+/earthran-*.png
+/chinese-release/
+/AUDIT-*.md
+/RELEASE-VALIDATION.md
+/优化说明.md
+/github-source/
+*.key
+*.pem

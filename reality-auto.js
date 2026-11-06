@@ -1,0 +1,5 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+function probeCommand(){const script=fs.readFileSync(path.join(__dirname,'scripts','reality-probe.py'),'utf8').replace(/^\uFEFF/,'');const encoded=Buffer.from(script).toString('base64');return "command -v python3 >/dev/null || { echo '请先在目标VPS安装 python3 和系统 CA 证书，或取消自动优选手动配置'; exit 1; }; printf '%s' '"+encoded+"' | base64 -d | timeout --kill-after=5s 120s python3 -";}
+function parseProbe(output){const line=output.split(/\r?\n/).find(line=>line.startsWith('EARTHRAN_SCAN='));if(!line)throw Error('目标VPS扫描未返回有效结果');const rows=JSON.parse(line.slice(14));if(!Array.isArray(rows))throw Error('扫描结果无效');const usable=rows.filter(row=>row.ok&&row.tls==='1.3'&&row.alpn==='h2'&&row.samples?.length===2&&row.samples.every(n=>Number.isFinite(n)&&n>=0)&&Number.isFinite(row.latency)&&row.latency>=0&&/^[a-z0-9.-]+$/.test(row.target));usable.sort((a,b)=>a.latency-b.latency);return {rows,best:usable[0]||null};}
+module.exports={probeCommand,parseProbe};
